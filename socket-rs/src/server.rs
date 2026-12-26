@@ -2,7 +2,8 @@ use std::net::SocketAddr;
 
 use tokio::net::TcpListener;
 
-use crate::{handshake, protocol::Role, Connection, Result};
+use socket_core::{Result};
+use crate::{handshake, protocol::Role, Connection};
 
 pub struct Server {
     listener: TcpListener,

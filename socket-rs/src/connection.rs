@@ -1,7 +1,8 @@
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpStream, tcp::{OwnedReadHalf, OwnedWriteHalf}};
 
-use crate::{protocol::{Role, MAX_MESSAGE}, Error, Message, Result};
+use socket_core::{Error, Result};
+use crate::{protocol::{Role, MAX_MESSAGE}, Message};
 
 pub struct Connection {
     reader: Reader,

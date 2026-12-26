@@ -3,7 +3,7 @@ use sha1::{Digest, Sha1};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 
-use crate::{Error, Result};
+use socket_core::{Error, Result};
 
 fn accept_key(key: &str) -> String {
     let mut sha = Sha1::new();

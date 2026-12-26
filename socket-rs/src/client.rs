@@ -1,6 +1,6 @@
 use tokio::net::TcpStream;
-
-use crate::{handshake, protocol::Role, Connection, Error, Result};
+use socket_core::{Error, Result};
+use crate::{handshake, protocol::Role, Connection};
 
 pub struct Client;
 

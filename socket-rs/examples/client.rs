@@ -5,7 +5,7 @@ use socket_rs::SocketClient;
 use tokio::sync::mpsc;
 
 #[tokio::main(flavor = "current_thread")]
-async fn main() -> socket_rs::Result<()> {
+async fn main() -> socket_core::Result<()> {
     let (sender, mut receiver) = mpsc::unbounded_channel();
 
     let client = SocketClient::builder()
@@ -17,11 +17,11 @@ async fn main() -> socket_rs::Result<()> {
         .await?;
 
     client.send(ChatMessage {
-        content: "안녕, 서버!".into(),
+        content: "Hello, World!".into(),
     })?;
 
     if let Some(message) = receiver.recv().await {
-        println!("수신: {}", message.content);
+        println!("Received: {}", message.content);
     }
 
     client.close()?;

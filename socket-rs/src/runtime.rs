@@ -4,7 +4,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::{sync::mpsc, task::JoinHandle};
 
-use crate::{Client, Connection, Error, Message, Result, Server, TypedMessage};
+use socket_core::{Error, Result};
+use crate::{Client, Connection, Message, Server, TypedMessage};
 
 type Handler = Arc<dyn Fn(Value) + Send + Sync>;
 type Handlers = Arc<Mutex<HashMap<&'static str, Vec<Handler>>>>;
