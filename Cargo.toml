@@ -12,9 +12,13 @@ version = "0.1.0"
 edition = "2021"
 
 [workspace.dependencies]
-tokio = { version = "1", features = ["net", "io-util", "rt", "macros"] }
+tokio = { version = "1", features = ["net", "io-util", "rt", "macros", "sync"] }
 sha1 = "0.11.0"
 base64 = "0.23.1"
 rand = "0.10.5"
 thiserror = "2"
 syn = { version = "3.0.10", features = ["full"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+quote = "1"

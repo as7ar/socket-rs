@@ -1,28 +1,62 @@
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::net::TcpStream;
+use tokio::net::{TcpStream, tcp::{OwnedReadHalf, OwnedWriteHalf}};
 
-use crate::{
-    protocol::{Role, MAX_MESSAGE},
-    Error, Message, Result,
-};
+use crate::{protocol::{Role, MAX_MESSAGE}, Error, Message, Result};
 
 pub struct Connection {
-    stream: TcpStream,
+    reader: Reader,
+    writer: Writer,
+}
+
+pub(crate) struct Reader {
+    stream: OwnedReadHalf,
     role: Role,
     fragmented: Option<(u8, Vec<u8>)>,
+}
+
+pub(crate) struct Writer {
+    stream: OwnedWriteHalf,
+    role: Role,
     closing: bool,
 }
 
 impl Connection {
     pub(crate) fn new(stream: TcpStream, role: Role) -> Self {
+        let (read, write) = stream.into_split();
         Self {
-            stream,
-            role,
-            fragmented: None,
-            closing: false,
+            reader: Reader { stream: read, role, fragmented: None },
+            writer: Writer { stream: write, role, closing: false },
         }
     }
 
+    pub(crate) fn into_parts(self) -> (Reader, Writer) {
+        (self.reader, self.writer)
+    }
+
+    pub async fn send(&mut self, message: Message) -> Result<()> {
+        self.writer.send(message).await
+    }
+
+    pub async fn recv(&mut self) -> Result<Message> {
+        let message = self.reader.recv().await?;
+        match &message {
+            Message::Ping(data) if !self.writer.closing => {
+                self.writer.send(Message::Pong(data.clone())).await?;
+            }
+            Message::Close(data) if !self.writer.closing => {
+                self.writer.send(Message::Close(data.clone())).await?;
+            }
+            _ => {}
+        }
+        Ok(message)
+    }
+
+    pub async fn close(&mut self) -> Result<()> {
+        self.send(Message::Close(Vec::new())).await
+    }
+}
+
+impl Writer {
     pub async fn send(&mut self, message: Message) -> Result<()> {
         if self.closing {
             return Err(Error::Closed);
@@ -89,6 +123,9 @@ impl Connection {
         Ok(())
     }
 
+}
+
+impl Reader {
     pub async fn recv(&mut self) -> Result<Message> {
         loop {
             let mut head = [0; 2];
@@ -161,18 +198,10 @@ impl Connection {
                 8 => {
                     validate_close(&data)?;
 
-                    if !self.closing {
-                        self.send(Message::Close(data.clone())).await?;
-                    }
-
                     return Ok(Message::Close(data));
                 }
 
                 9 => {
-                    if !self.closing {
-                        self.send(Message::Pong(data.clone())).await?;
-                    }
-
                     return Ok(Message::Ping(data));
                 }
 
@@ -213,9 +242,6 @@ impl Connection {
         }
     }
 
-    pub async fn close(&mut self) -> Result<()> {
-        self.send(Message::Close(Vec::new())).await
-    }
 }
 
 fn decode(opcode: u8, data: Vec<u8>) -> Result<Message> {
