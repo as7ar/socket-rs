@@ -1,0 +1,14 @@
+[package]
+name = "socket-rs"
+description = "a Websocket library for Rust"
+license = "GPL-3"
+version = "0.1.0"
+edition = "2021"
+keywords = ["websocket", "tokio", "network", "client", "server"]
+
+[dependencies]
+tokio = { version = "1", features = ["net", "io-util", "rt", "macros"] }
+sha1 = "0.11.0"
+base64 = "0.23.1"
+rand = "0.10.5"
+thiserror = "2"
