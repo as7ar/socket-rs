@@ -16,6 +16,6 @@ base64.workspace = true
 rand.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-socket-core = { path = "../socket-core", optional = false }
-socket-macro = { path = "../socket-macro", optional = false }
+socket-core = { path = "../socket-core", version = "0.1.0" }
+socket-macro = { path = "../socket-macro", version = "0.1.0" }
 
