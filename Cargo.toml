@@ -10,7 +10,7 @@ members = [
 name = "socket-rs"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-3"
+license = "GPL-3.0-only"
 keywords = ["websocket", "tokio", "network", "client", "server"]
 
 [workspace.dependencies]
