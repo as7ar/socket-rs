@@ -172,6 +172,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "socket-core"
+version = "0.1.0"
+
+[[package]]
+name = "socket-macro"
+version = "0.1.0"
+dependencies = [
+ "syn",
+]
+
+[[package]]
 name = "socket-rs"
 version = "0.1.0"
 dependencies = [
