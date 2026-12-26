@@ -4,6 +4,7 @@ description = "Core traits and types for socket-rs"
 license.workspace = true
 version.workspace = true
 edition.workspace = true
+keywords.workspace = true
 
 [dependencies]
 serde.workspace = true

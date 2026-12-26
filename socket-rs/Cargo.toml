@@ -4,7 +4,7 @@ description = "a Websocket library for Rust"
 license.workspace = true
 version.workspace = true
 edition.workspace = true
-keywords = ["websocket", "tokio", "network", "client", "server"]
+keywords.workspace = true
 
 [package.metadata.docs.rs]
 all-features = true
